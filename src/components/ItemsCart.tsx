@@ -1,5 +1,6 @@
 import { HeaderList } from './HeaderList';
-import { FlatList, VStack, useToast } from 'native-base';
+import { FlatList } from 'react-native';
+import { VStack, useToast } from 'native-base';
 
 import { useCart } from '../hooks/useCart';
 
@@ -42,10 +43,9 @@ export function ItemsCart() {
             onRemove={() => handleItemRemove(item.id)}
           />
         )}
-        _contentContainerStyle={{ alignItems: 'center', paddingBottom: 20 }}
+        contentContainerStyle={{ alignItems: 'center', paddingBottom: 20 }}
         showsVerticalScrollIndicator={false}
-        px={8}
-        mt={2}
+        style={{ paddingHorizontal: 32, marginTop: 8 }}
       />
 
       {

@@ -1,4 +1,4 @@
-import { FlatList } from 'native-base';
+import { FlatList } from 'react-native';
 
 import { Brand } from './Brand';
 import { BRANDS } from '../data/brands';
@@ -23,10 +23,8 @@ export function Brands({ onSelect, selected }: Props) {
       )}
       horizontal
       showsHorizontalScrollIndicator={false}
-      _contentContainerStyle={{ px: 8 }}
-      mt={10}
-      maxH={10}
-      minH={10}
+      contentContainerStyle={{ paddingHorizontal: 32 }}
+      style={{ marginTop: 40, maxHeight: 40, minHeight: 40 }}
     />
   );
 }

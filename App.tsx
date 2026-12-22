@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
-import { StatusBar, Platform } from 'react-native';
-import OneSignal from 'react-native-onesignal';
+import { Platform } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { OneSignal } from 'react-native-onesignal';
 import { NativeBaseProvider } from 'native-base';
 import { useFonts, Roboto_400Regular, Roboto_700Bold } from '@expo-google-fonts/roboto';
 
@@ -14,9 +15,9 @@ import { CartContextProvider } from './src/contexts/CartContext';
 
 
 const oneSignalAppId = Platform.OS === 'ios' ? '2b542c58-e2e9-48f1-8bff-004caefe40c4' : 'dd6753a9-19ad-4f0f-b1c3-700cff7f9dcc';
-OneSignal.setAppId(oneSignalAppId);
+OneSignal.initialize(oneSignalAppId);
 
-OneSignal.promptForPushNotificationsWithUserResponse()
+OneSignal.Notifications.requestPermission(true);
 
 export default function App() {
   const [fontsLoaded] = useFonts({ Roboto_400Regular, Roboto_700Bold });
@@ -24,9 +25,8 @@ export default function App() {
   tagUserInfoCreate();
 
   useEffect(() => {
-    const unsubscribe = OneSignal.setNotificationOpenedHandler((response) => {
-
-      const { actionId } = response.action as any;
+    const handler = (response: { result: { actionId?: string } }) => {
+      const { actionId } = response.result;
 
       switch(actionId) {
         case '1':
@@ -36,18 +36,15 @@ export default function App() {
         default:
           return console.log('Não foi clicado em botão de ação');
       }
-    })
+    };
+    OneSignal.Notifications.addEventListener('click', handler);
 
-    return () => unsubscribe
+    return () => OneSignal.Notifications.removeEventListener('click', handler);
   },[]);
 
   return (
     <NativeBaseProvider theme={THEME}>
-      <StatusBar
-        barStyle="light-content"
-        backgroundColor="transparent"
-        translucent
-      />
+      <StatusBar style="light" />
       <CartContextProvider>
         {fontsLoaded ? <Routes /> : <Loading />}
       </CartContextProvider>

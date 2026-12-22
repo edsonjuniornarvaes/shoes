@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import OneSignal, { NotificationReceivedEvent, OSNotification } from 'react-native-onesignal';
+import { OneSignal, NotificationWillDisplayEvent, OSNotification } from 'react-native-onesignal';
 import { useTheme } from 'native-base';
 import { DefaultTheme, NavigationContainer } from '@react-navigation/native';
 
@@ -29,14 +29,13 @@ export function Routes() {
   theme.colors.background = colors.gray[700];
 
   useEffect(() => {
-    const unsubscribe = OneSignal
-    .setNotificationWillShowInForegroundHandler((notificationRecivedEvent: NotificationReceivedEvent) => {
-      const response = notificationRecivedEvent.getNotification();
+    const handler = (event: NotificationWillDisplayEvent) => {
+      event.preventDefault();
+      setNotification(event.getNotification());
+    };
+    OneSignal.Notifications.addEventListener('foregroundWillDisplay', handler);
 
-      setNotification(response);
-    })
-
-    return () => unsubscribe;
+    return () => OneSignal.Notifications.removeEventListener('foregroundWillDisplay', handler);
 
   },[])
 
