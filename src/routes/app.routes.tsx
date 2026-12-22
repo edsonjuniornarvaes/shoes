@@ -33,7 +33,7 @@ export function AppRoutes() {
         component={Home}
         options={{
           tabBarIcon: ({ color }) => (
-            <Ionicons name="md-home-outline" color={color} size={sizes[6]} />
+            <Ionicons name="home-outline" color={color} size={sizes[6]} />
           ),
         }}
       />

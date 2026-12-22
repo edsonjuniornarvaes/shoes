@@ -1,4 +1,5 @@
-import { FlatList, Heading, VStack } from 'native-base';
+import { FlatList } from 'react-native';
+import { Heading, VStack } from 'native-base';
 
 import { Size } from './Size';
 
@@ -27,9 +28,8 @@ export function Sizes({ onSelect, selected }: Props) {
         )}
         horizontal
         showsHorizontalScrollIndicator={false}
-        _contentContainerStyle={{ pr: 8 }}
-        maxH={10}
-        minH={10}
+        contentContainerStyle={{ paddingRight: 32 }}
+        style={{ maxHeight: 40, minHeight: 40 }}
       />
     </VStack>
   );

@@ -39,6 +39,7 @@
           "mode": "development"
         }
       ]
-    ]
+    ],
+    "jsEngine": "jsc"
   }
 }

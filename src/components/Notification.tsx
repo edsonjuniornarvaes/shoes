@@ -7,7 +7,7 @@ import {
   Pressable,
 } from "native-base";
 import { Ionicons } from "@expo/vector-icons";
-import { OSNotification } from "react-native-onesignal";
+import type { OSNotification } from "react-native-onesignal";
 import * as Linking from "expo-linking";
 
 type Props = {
